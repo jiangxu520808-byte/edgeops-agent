@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeOps · 边缘视觉终端运维 Agent</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f2;color:#142b38;font:16px/1.7 "Microsoft YaHei",sans-serif}main{width:min(1050px,96%);margin:auto;padding:26px 10px 40px}header,section{border-radius:18px;background:#fff;margin-bottom:18px;padding:26px 32px}header{background:#112f40;color:#fff}nav,aside{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav{border-bottom:1px solid #385462;padding-bottom:15px}nav b{font:700 22px Consolas,monospace}nav small{color:#78deca}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:clamp(25px,3.4vw,35px);line-height:1.4;margin-top:20px}h2{font-size:22px}h3{font-size:18px}small,footer{color:#466273;font-size:14px}header p{max-width:770px;color:#daeeef}.stack{font:14px/1.8 Consolas,monospace;color:#a4c2d0}.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.kpi div{padding:16px 24px;background:white;border-radius:14px}.kpi b{display:block;font:bold 28px/1.4 Consolas,monospace;color:#016b65}button{font:inherit;cursor:pointer;padding:7px 14px;background:#f1f5f6;color:#204557;border:1px solid transparent;border-radius:8px}button[aria-pressed=true]{background:#006c67;color:#fff}button:hover,button:focus-visible{outline:2px solid #198c84;outline-offset:1px}#tabs{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.route{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px;margin:18px 0}.route span{flex:1 1 110px;padding:10px;line-height:1.5;background:#e3f5ef;color:#125b4c;border-radius:8px;font-size:14px}.route .warn{background:#fff0dc;color:#904613}.route .off{background:#f2f4f7;color:#556371}.reason{border-left:4px solid #12827a;padding:14px 18px;background:#f4f8fa;min-height:120px}.reason p{margin:0}#samples{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin:16px 0}#samples button{font:16px/1.5 Consolas;padding:10px 0;border-radius:6px}#samples .bad{box-shadow:inset 0 -5px #d75a18}#samples .bad[aria-pressed=true]{background:#9d3d10}details{margin-top:12px}summary{cursor:pointer;color:#006c67;font-weight:700}code{overflow-wrap:anywhere}li{margin-bottom:8px}@media(max-width:620px){main{width:100%;padding:10px}header,section{padding:18px 15px}.kpi{grid-template-columns:1fr;gap:6px}.kpi div{padding:10px 15px}#samples{gap:2px}#samples button{font-size:13px}#tabs button{font-size:14px;flex:1 0 40%}h2{font-size:20px}}
+h3,code{overflow-wrap:anywhere}#tabs button{flex-grow:1}</style>
+<main><header><nav><b>EdgeOps</b><small>技术作品集　/　v0.66　·　离线回放</small></nav>
+<h1>设备还在发心跳，推理服务就一定正常吗？</h1>
+<p>Jetson 同时运行目标检测和视觉语言模型。运维 Agent 将设备心跳、进程身份、服务响应与日志分开核对，按工单追踪每次工具调用。缺证时只展示能核实的事实，维护动作留给本机人工审批。</p>
+<div class="stack">Python　/　FastAPI　/　SQLite　/　AgentArts　/　RAG　/　Jetson</div></header>
+<div class="kpi"><div><b>6</b>运维工具</div><div><b>12.002 s</b>一次真实 VLM 暂停</div><div><b>12 / 12</b>本轮两张工单的 HTTP 200 回调</div></div>
+<section><small>01　工具调用与回执</small><h2>同一问题，有没有日志会改变哪些结论？</h2>
+<p>先比较最后两张实机工单。两次心跳都有效，每单均调用 5 种工具共 6 次。再查看前四张历史工单，比较两种 105012 超时。</p><div id="tabs"></div>
+<div class="route" id="flow"></div><div class="reason" aria-live="polite"><h3 id="title"></h3><p id="note"></p></div>
+<details><summary>如何避免把失败算成成功？</summary><p>用工单编号和调用编号限定本轮证据，再核对云端工具事件、本机回执、响应摘要与写后回读。顺序错乱或证据不匹配时，保留原失败状态。本机排查记录不会变成云端诊断，也没有执行权限。</p></details>
+</section>
+<section><small>02　健康状态判定</small><h2>VLM 暂停期间，进程和端口仍在</h2>
+<p>一次经授权的实机实验中，三次健康请求均超时，恢复后两次请求均就绪。下面是另一条只读采样链路捕获的 11 个样本。选择样本可以查看当时能得出的结论。</p>
+<div id="samples"></div><small>橙色下划线标出未就绪样本。横轴按采样序号排列，间距不表示时长。</small>
+<div class="reason" style="margin-top:14px" aria-live="polite"><h3 id="state"></h3><p id="message"></p></div>
+<details><summary>为什么需要连续两次确认？</summary><p>单次失败可能来自短暂抖动。规则要求身份一致、时间连续、样本不重复。连续两次未就绪才确认异常，随后连续两次就绪才判定健康接口恢复。图像推理质量需要独立验证。</p></details></section>
+<section><small>03　工程取舍</small><h2>完整证据留在本机，云端只接收诊断所需字段</h2>
+<p>本轮设备状态工具只返回白名单字段。缺证时，完整快照为 7,208 字节，回调正文 506 字节。有双日志时，完整快照为 8,411 字节，回调正文 523 字节。两次回调的正文摘要均已与本机重算结果核对。</p>
+<details><summary>查看测量口径与局限</summary><ul><li>另有三组历史快照，离线补入健康状态未知并精简字段，字节数分别为 8,388 → 525、7,184 → 506、8,390 → 525。未测量网络压缩及端到端延迟改善。</li><li>历史三单对照有两张工单成功发布，一张在状态工具超时后未发布。三张工单不能代表长期成功率。</li><li>本页展示脱敏回放结果，不连接设备。随包 Python 代码可复核超时分类和健康状态转换。</li></ul></details></section>
+<footer>EdgeOps · 个人项目技术演示　/　HTML 离线可用　/　Python 3.10+ 可运行 <code>python -B replay.py</code></footer></main>
+<script>
+const data={"cases": [{"key": "confirmed", "ok": true, "steps": ["200", "200", "200", "200", "200", "200"]}, {"key": "after_send", "ok": false, "steps": ["200", "200 / 105012", "200", "200", "未调用", "409"]}, {"key": "confirmed", "ok": true, "steps": ["200", "200", "200", "200", "200", "200"]}, {"key": "no_ingress", "ok": false, "steps": ["未入站 / 105012", "未调用", "未调用", "未调用", "未调用", "未调用"]}, {"key": "confirmed", "ok": true, "steps": ["200", "200", "200", "200", "200", "200"]}, {"key": "confirmed", "ok": true, "steps": ["200", "200", "200", "200", "200", "200"]}], "samples": [{"sequence": 53, "ready": true, "label": "健康证据不足或状态正在变化。"}, {"sequence": 54, "ready": true, "label": "同一 VLM 进程的健康接口连续就绪。"}, {"sequence": 55, "ready": true, "label": "同一 VLM 进程的健康接口连续就绪。"}, {"sequence": 56, "ready": true, "label": "同一 VLM 进程的健康接口连续就绪。"}, {"sequence": 57, "ready": true, "label": "同一 VLM 进程的健康接口连续就绪。"}, {"sequence": 58, "ready": false, "label": "健康证据不足或状态正在变化。"}, {"sequence": 59, "ready": false, "label": "进程与端口仍在，VLM 健康接口连续未就绪。"}, {"sequence": 60, "ready": true, "label": "健康证据不足或状态正在变化。"}, {"sequence": 61, "ready": true, "label": "同一进程曾连续未就绪，随后健康接口连续两次就绪。"}, {"sequence": 62, "ready": true, "label": "同一进程曾连续未就绪，随后健康接口连续两次就绪。"}, {"sequence": 63, "ready": true, "label": "同一进程曾连续未就绪，随后健康接口连续两次就绪。"}]};
+const $=s=>document.getElementById(s);
+function select(id,i){[...$(id).children].forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)))}
+function add(id,label,cb){let b=document.createElement('button');b.textContent=label;b.onclick=cb;$(id).append(b);return b}
+const names=['读取工单','设备状态','服务日志','检索手册','诊断写回','回读结果'];
+const captions=['正常对照','缺证与超时','恢复采样','首读未入站','本轮 · 缺证','本轮 · 双日志'];
+const notes=['检测近期有输出，VLM 只有较早日志。两项进程在运行，仍需核对业务结果。','设备状态回调在本机记录为 200，云端报告 105012。后续跳过写回、提前回读，网关返回 409。保留失败工单，具体超时环节仍待定位。','重新采样后，开机身份和进程保持一致。新工单六次调用成功，诊断写回并核对引用。原失败工单保留。','云端第一次读取工单便报告 105012。本机没有匹配的入站记录，无法确认请求到达。','心跳有效，独立进程证据和服务日志缺失。报告保留未知项，未据此判定停机。引用 RB-007，工单回读一致。','同一开机批次内，检测和 VLM 进程均在运行。检测近 60 秒有日志，VLM 只有较早日志。健康接口连续就绪，业务输出仍待核实。与缺证单同引 RB-007。'];
+data.cases.forEach((item,i)=>add('tabs',captions[i],()=>{
+select('tabs',i);$('flow').replaceChildren();
+names.forEach((name,j)=>{let b=document.createElement('span');let r=item.steps[j];b.textContent=name+' · '+r;b.className=r==='200'?'':r==='未调用'?'off':'warn';$('flow').append(b)});
+$('title').textContent=(item.ok?'已发布':'未发布')+'  /  '+item.key;$('note').textContent=notes[i]
+}));
+data.samples.forEach((sample,i)=>{let b=add('samples',sample.sequence,()=>{
+select('samples',i);$('state').textContent='样本 '+sample.sequence+' · 进程存在 · 端口归属一致 · '+(sample.ready?'接口就绪':'接口未就绪');$('message').textContent=sample.label
+});if(!sample.ready)b.className='bad'});
+$('tabs').children[4].click();$('samples').children[6].click()
+</script></html>

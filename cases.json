@@ -1,0 +1,2410 @@
+{
+  "cases": [
+    {
+      "name": "quiet",
+      "case": {
+        "id": "example-1",
+        "device_id": "vision-unit",
+        "traces": [
+          {
+            "case_id": "example-1",
+            "tool": "get_device_status",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000001"
+            },
+            "result": {
+              "source_mode": "observer",
+              "fresh": true,
+              "heartbeat_age_seconds": 0.84,
+              "camera_connected": true,
+              "service_running": true,
+              "device_id": "vision-unit",
+              "process_evidence": {
+                "available": true,
+                "health_state": "unknown"
+              }
+            }
+          },
+          {
+            "case_id": "example-1",
+            "tool": "read_service_logs",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000001"
+            },
+            "result": {
+              "available": true
+            }
+          },
+          {
+            "case_id": "example-1",
+            "tool": "invoke_agentarts",
+            "result": {
+              "validation": {
+                "invocation_id": "00000000000000000000000000000001",
+                "routing": {
+                  "invocation_id": "00000000000000000000000000000001",
+                  "signals": [
+                    {
+                      "seq": 8,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 9,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 25,
+                      "event": "plugin_start",
+                      "tool": "get_device_status"
+                    },
+                    {
+                      "seq": 26,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 27,
+                      "event": "plugin_start",
+                      "tool": "read_service_logs"
+                    },
+                    {
+                      "seq": 28,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 36,
+                      "event": "plugin_start",
+                      "tool": "search_runbook"
+                    },
+                    {
+                      "seq": 37,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 47,
+                      "event": "plugin_start",
+                      "tool": "retrieval"
+                    },
+                    {
+                      "seq": 48,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 62,
+                      "event": "plugin_start",
+                      "tool": "record_diagnosis"
+                    },
+                    {
+                      "seq": 63,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 72,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 73,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    }
+                  ],
+                  "overflow": false,
+                  "unbound_rejections": [],
+                  "attempts": [
+                    {
+                      "tool": "get_case",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 1,
+                      "span": "0000000000000001"
+                    },
+                    {
+                      "tool": "get_device_status",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 2,
+                      "span": "0000000000000002",
+                      "size": 204
+                    },
+                    {
+                      "tool": "read_service_logs",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 3,
+                      "span": "0000000000000003",
+                      "size": 18
+                    },
+                    {
+                      "tool": "search_runbook",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 4,
+                      "span": "0000000000000004"
+                    },
+                    {
+                      "tool": "record_diagnosis",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 5,
+                      "span": "0000000000000005"
+                    },
+                    {
+                      "tool": "get_case",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 6,
+                      "span": "0000000000000006"
+                    }
+                  ]
+                }
+              },
+              "link61": {
+                "invocation_id": "00000000000000000000000000000001",
+                "ingress": [
+                  {
+                    "tool": "get_case",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000001"
+                  },
+                  {
+                    "tool": "get_device_status",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000002"
+                  },
+                  {
+                    "tool": "read_service_logs",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000003"
+                  },
+                  {
+                    "tool": "search_runbook",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000004"
+                  },
+                  {
+                    "tool": "record_diagnosis",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000005"
+                  },
+                  {
+                    "tool": "get_case",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000006"
+                  }
+                ]
+              },
+              "callback_receipts": [
+                {
+                  "tool": "get_device_status",
+                  "case_id": "example-1",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "9c378735aef00a2baa1e41ff871bb64885e0bf1be5f372c47d85faa004937ff4",
+                  "capture_incomplete": false
+                },
+                {
+                  "tool": "read_service_logs",
+                  "case_id": "example-1",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "631f4d836f9d199ee9721cc528112d8b61d2b90455bb214dd364596b487fe6b6",
+                  "capture_incomplete": false
+                }
+              ],
+              "stream_completed": true,
+              "plugin_events60": [
+                {
+                  "seq": 8,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 9,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 25,
+                  "event": "plugin_start",
+                  "tool": "get_device_status"
+                },
+                {
+                  "seq": 26,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 27,
+                  "event": "plugin_start",
+                  "tool": "read_service_logs"
+                },
+                {
+                  "seq": 28,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 36,
+                  "event": "plugin_start",
+                  "tool": "search_runbook"
+                },
+                {
+                  "seq": 37,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 47,
+                  "event": "plugin_start",
+                  "tool": "retrieval"
+                },
+                {
+                  "seq": 48,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 62,
+                  "event": "plugin_start",
+                  "tool": "record_diagnosis"
+                },
+                {
+                  "seq": 63,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 72,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 73,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "case_id": "example-1",
+        "published": true,
+        "routing": {
+          "invocation_id": "00000000000000000000000000000001",
+          "signals": [
+            {
+              "seq": 8,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 9,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 25,
+              "event": "plugin_start",
+              "tool": "get_device_status"
+            },
+            {
+              "seq": 26,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 27,
+              "event": "plugin_start",
+              "tool": "read_service_logs"
+            },
+            {
+              "seq": 28,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 36,
+              "event": "plugin_start",
+              "tool": "search_runbook"
+            },
+            {
+              "seq": 37,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 47,
+              "event": "plugin_start",
+              "tool": "retrieval"
+            },
+            {
+              "seq": 48,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 62,
+              "event": "plugin_start",
+              "tool": "record_diagnosis"
+            },
+            {
+              "seq": 63,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 72,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 73,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            }
+          ],
+          "overflow": false,
+          "unbound_rejections": [],
+          "attempts": [
+            {
+              "tool": "get_case",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 1,
+              "span": "0000000000000001"
+            },
+            {
+              "tool": "get_device_status",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 2,
+              "span": "0000000000000002",
+              "size": 204
+            },
+            {
+              "tool": "read_service_logs",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 3,
+              "span": "0000000000000003",
+              "size": 18
+            },
+            {
+              "tool": "search_runbook",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 4,
+              "span": "0000000000000004"
+            },
+            {
+              "tool": "record_diagnosis",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 5,
+              "span": "0000000000000005"
+            },
+            {
+              "tool": "get_case",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 6,
+              "span": "0000000000000006"
+            }
+          ]
+        }
+      },
+      "expected": "confirmed",
+      "historical_sizes": [
+        8388,
+        525
+      ]
+    },
+    {
+      "name": "lost",
+      "case": {
+        "id": "example-2",
+        "device_id": "vision-unit",
+        "traces": [
+          {
+            "case_id": "example-2",
+            "tool": "get_device_status",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000002"
+            },
+            "result": {
+              "source_mode": "observer",
+              "fresh": true,
+              "heartbeat_age_seconds": 2.49,
+              "camera_connected": true,
+              "service_running": null,
+              "device_id": "vision-unit",
+              "process_evidence": {
+                "available": false,
+                "health_state": "unknown"
+              }
+            }
+          },
+          {
+            "case_id": "example-2",
+            "tool": "read_service_logs",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000002"
+            },
+            "result": {
+              "available": false
+            }
+          },
+          {
+            "case_id": "example-2",
+            "tool": "invoke_agentarts",
+            "result": {
+              "validation": {
+                "invocation_id": "00000000000000000000000000000002",
+                "routing": {
+                  "invocation_id": "00000000000000000000000000000002",
+                  "signals": [
+                    {
+                      "seq": 8,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 9,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 21,
+                      "event": "plugin_start",
+                      "tool": "get_device_status"
+                    },
+                    {
+                      "seq": 22,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "105012"
+                    },
+                    {
+                      "seq": 23,
+                      "event": "plugin_start",
+                      "tool": "read_service_logs"
+                    },
+                    {
+                      "seq": 24,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 43,
+                      "event": "plugin_start",
+                      "tool": "search_runbook"
+                    },
+                    {
+                      "seq": 44,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 67,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 68,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "105011"
+                    }
+                  ],
+                  "overflow": false,
+                  "unbound_rejections": [],
+                  "attempts": [
+                    {
+                      "tool": "get_case",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 1,
+                      "span": "0000000000000001"
+                    },
+                    {
+                      "tool": "get_device_status",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 2,
+                      "span": "0000000000000002",
+                      "size": 205
+                    },
+                    {
+                      "tool": "read_service_logs",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 3,
+                      "span": "0000000000000003",
+                      "size": 19
+                    },
+                    {
+                      "tool": "search_runbook",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 4,
+                      "span": "0000000000000004"
+                    },
+                    {
+                      "tool": "get_case",
+                      "status": 409,
+                      "sent": true,
+                      "mode": "rejected",
+                      "reason": "unexpected_or_stale",
+                      "span": "0000000000000005"
+                    }
+                  ]
+                }
+              },
+              "link61": {
+                "invocation_id": "00000000000000000000000000000002",
+                "ingress": [
+                  {
+                    "tool": "get_case",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000001"
+                  },
+                  {
+                    "tool": "get_device_status",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000002"
+                  },
+                  {
+                    "tool": "read_service_logs",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000003"
+                  },
+                  {
+                    "tool": "search_runbook",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000004"
+                  },
+                  {
+                    "tool": "get_case",
+                    "status": 409,
+                    "sent": true,
+                    "span": "0000000000000005"
+                  }
+                ]
+              },
+              "callback_receipts": [
+                {
+                  "tool": "get_device_status",
+                  "case_id": "example-2",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "329fc2d6576ee1e5e4ed4578481dbcf7738e45750730e6837701f529e96980a2",
+                  "capture_incomplete": false
+                },
+                {
+                  "tool": "read_service_logs",
+                  "case_id": "example-2",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "9c9729d235cfd4897778afaf5651db6b7e91ca68f8c5d052d66de5e09734d668",
+                  "capture_incomplete": false
+                }
+              ],
+              "stream_completed": true,
+              "plugin_events60": [
+                {
+                  "seq": 8,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 9,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 21,
+                  "event": "plugin_start",
+                  "tool": "get_device_status"
+                },
+                {
+                  "seq": 22,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "105012"
+                },
+                {
+                  "seq": 23,
+                  "event": "plugin_start",
+                  "tool": "read_service_logs"
+                },
+                {
+                  "seq": 24,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 43,
+                  "event": "plugin_start",
+                  "tool": "search_runbook"
+                },
+                {
+                  "seq": 44,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 67,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 68,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "105011"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "case_id": "example-2",
+        "published": false,
+        "routing": {
+          "invocation_id": "00000000000000000000000000000002",
+          "signals": [
+            {
+              "seq": 8,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 9,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 21,
+              "event": "plugin_start",
+              "tool": "get_device_status"
+            },
+            {
+              "seq": 22,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "105012"
+            },
+            {
+              "seq": 23,
+              "event": "plugin_start",
+              "tool": "read_service_logs"
+            },
+            {
+              "seq": 24,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 43,
+              "event": "plugin_start",
+              "tool": "search_runbook"
+            },
+            {
+              "seq": 44,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 67,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 68,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "105011"
+            }
+          ],
+          "overflow": false,
+          "unbound_rejections": [],
+          "attempts": [
+            {
+              "tool": "get_case",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 1,
+              "span": "0000000000000001"
+            },
+            {
+              "tool": "get_device_status",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 2,
+              "span": "0000000000000002",
+              "size": 205
+            },
+            {
+              "tool": "read_service_logs",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 3,
+              "span": "0000000000000003",
+              "size": 19
+            },
+            {
+              "tool": "search_runbook",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 4,
+              "span": "0000000000000004"
+            },
+            {
+              "tool": "get_case",
+              "status": 409,
+              "sent": true,
+              "mode": "rejected",
+              "reason": "unexpected_or_stale",
+              "span": "0000000000000005"
+            }
+          ]
+        }
+      },
+      "expected": "after_send",
+      "historical_sizes": [
+        7184,
+        506
+      ]
+    },
+    {
+      "name": "restored",
+      "case": {
+        "id": "example-3",
+        "device_id": "vision-unit",
+        "traces": [
+          {
+            "case_id": "example-3",
+            "tool": "get_device_status",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000003"
+            },
+            "result": {
+              "source_mode": "observer",
+              "fresh": true,
+              "heartbeat_age_seconds": 0.72,
+              "camera_connected": true,
+              "service_running": true,
+              "device_id": "vision-unit",
+              "process_evidence": {
+                "available": true,
+                "health_state": "unknown"
+              }
+            }
+          },
+          {
+            "case_id": "example-3",
+            "tool": "read_service_logs",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000003"
+            },
+            "result": {
+              "available": true
+            }
+          },
+          {
+            "case_id": "example-3",
+            "tool": "invoke_agentarts",
+            "result": {
+              "validation": {
+                "invocation_id": "00000000000000000000000000000003",
+                "routing": {
+                  "invocation_id": "00000000000000000000000000000003",
+                  "signals": [
+                    {
+                      "seq": 7,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 8,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 21,
+                      "event": "plugin_start",
+                      "tool": "get_device_status"
+                    },
+                    {
+                      "seq": 22,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 23,
+                      "event": "plugin_start",
+                      "tool": "read_service_logs"
+                    },
+                    {
+                      "seq": 24,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 33,
+                      "event": "plugin_start",
+                      "tool": "search_runbook"
+                    },
+                    {
+                      "seq": 34,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 35,
+                      "event": "plugin_start",
+                      "tool": "retrieval"
+                    },
+                    {
+                      "seq": 36,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 51,
+                      "event": "plugin_start",
+                      "tool": "record_diagnosis"
+                    },
+                    {
+                      "seq": 52,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 61,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 62,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    }
+                  ],
+                  "overflow": false,
+                  "unbound_rejections": [],
+                  "attempts": [
+                    {
+                      "tool": "get_case",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 1,
+                      "span": "0000000000000001"
+                    },
+                    {
+                      "tool": "get_device_status",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 2,
+                      "span": "0000000000000002",
+                      "size": 204
+                    },
+                    {
+                      "tool": "read_service_logs",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 3,
+                      "span": "0000000000000003",
+                      "size": 18
+                    },
+                    {
+                      "tool": "search_runbook",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 4,
+                      "span": "0000000000000004"
+                    },
+                    {
+                      "tool": "record_diagnosis",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 5,
+                      "span": "0000000000000005"
+                    },
+                    {
+                      "tool": "get_case",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 6,
+                      "span": "0000000000000006"
+                    }
+                  ]
+                }
+              },
+              "link61": {
+                "invocation_id": "00000000000000000000000000000003",
+                "ingress": [
+                  {
+                    "tool": "get_case",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000001"
+                  },
+                  {
+                    "tool": "get_device_status",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000002"
+                  },
+                  {
+                    "tool": "read_service_logs",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000003"
+                  },
+                  {
+                    "tool": "search_runbook",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000004"
+                  },
+                  {
+                    "tool": "record_diagnosis",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000005"
+                  },
+                  {
+                    "tool": "get_case",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000006"
+                  }
+                ]
+              },
+              "callback_receipts": [
+                {
+                  "tool": "get_device_status",
+                  "case_id": "example-3",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "4ba0e3fe5538dc33de20d0925bc387d99c8b545e0dea1fcf7ea85dad088a47bd",
+                  "capture_incomplete": false
+                },
+                {
+                  "tool": "read_service_logs",
+                  "case_id": "example-3",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "631f4d836f9d199ee9721cc528112d8b61d2b90455bb214dd364596b487fe6b6",
+                  "capture_incomplete": false
+                }
+              ],
+              "stream_completed": true,
+              "plugin_events60": [
+                {
+                  "seq": 7,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 8,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 21,
+                  "event": "plugin_start",
+                  "tool": "get_device_status"
+                },
+                {
+                  "seq": 22,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 23,
+                  "event": "plugin_start",
+                  "tool": "read_service_logs"
+                },
+                {
+                  "seq": 24,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 33,
+                  "event": "plugin_start",
+                  "tool": "search_runbook"
+                },
+                {
+                  "seq": 34,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 35,
+                  "event": "plugin_start",
+                  "tool": "retrieval"
+                },
+                {
+                  "seq": 36,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 51,
+                  "event": "plugin_start",
+                  "tool": "record_diagnosis"
+                },
+                {
+                  "seq": 52,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 61,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 62,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "case_id": "example-3",
+        "published": true,
+        "routing": {
+          "invocation_id": "00000000000000000000000000000003",
+          "signals": [
+            {
+              "seq": 7,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 8,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 21,
+              "event": "plugin_start",
+              "tool": "get_device_status"
+            },
+            {
+              "seq": 22,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 23,
+              "event": "plugin_start",
+              "tool": "read_service_logs"
+            },
+            {
+              "seq": 24,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 33,
+              "event": "plugin_start",
+              "tool": "search_runbook"
+            },
+            {
+              "seq": 34,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 35,
+              "event": "plugin_start",
+              "tool": "retrieval"
+            },
+            {
+              "seq": 36,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 51,
+              "event": "plugin_start",
+              "tool": "record_diagnosis"
+            },
+            {
+              "seq": 52,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 61,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 62,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            }
+          ],
+          "overflow": false,
+          "unbound_rejections": [],
+          "attempts": [
+            {
+              "tool": "get_case",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 1,
+              "span": "0000000000000001"
+            },
+            {
+              "tool": "get_device_status",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 2,
+              "span": "0000000000000002",
+              "size": 204
+            },
+            {
+              "tool": "read_service_logs",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 3,
+              "span": "0000000000000003",
+              "size": 18
+            },
+            {
+              "tool": "search_runbook",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 4,
+              "span": "0000000000000004"
+            },
+            {
+              "tool": "record_diagnosis",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 5,
+              "span": "0000000000000005"
+            },
+            {
+              "tool": "get_case",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 6,
+              "span": "0000000000000006"
+            }
+          ]
+        }
+      },
+      "expected": "confirmed",
+      "historical_sizes": [
+        8390,
+        525
+      ]
+    },
+    {
+      "name": "ingress",
+      "case": {
+        "id": "example-4",
+        "device_id": "vision-unit",
+        "traces": [
+          {
+            "case_id": "example-4",
+            "tool": "invoke_agentarts",
+            "result": {
+              "validation": {
+                "invocation_id": "00000000000000000000000000000004",
+                "routing": {
+                  "invocation_id": "00000000000000000000000000000004",
+                  "signals": [
+                    {
+                      "seq": 8,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 9,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "105012"
+                    }
+                  ],
+                  "overflow": false,
+                  "unbound_rejections": [],
+                  "attempts": []
+                }
+              },
+              "link61": {
+                "invocation_id": "00000000000000000000000000000004",
+                "ingress": []
+              },
+              "callback_receipts": [],
+              "stream_completed": true,
+              "plugin_events60": [
+                {
+                  "seq": 8,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 9,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "105012"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "case_id": "example-4",
+        "published": false,
+        "routing": {
+          "invocation_id": "00000000000000000000000000000004",
+          "signals": [
+            {
+              "seq": 8,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 9,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "105012"
+            }
+          ],
+          "overflow": false,
+          "unbound_rejections": [],
+          "attempts": []
+        }
+      },
+      "expected": "no_ingress",
+      "historical_sizes": null
+    },
+    {
+      "name": "v066-lost",
+      "case": {
+        "id": "example-5",
+        "device_id": "vision-unit",
+        "traces": [
+          {
+            "case_id": "example-5",
+            "tool": "get_device_status",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000005"
+            },
+            "result": {
+              "source_mode": "observer",
+              "fresh": true,
+              "heartbeat_age_seconds": 0.59,
+              "camera_connected": true,
+              "service_running": null,
+              "device_id": "vision-unit",
+              "process_evidence": {
+                "available": false,
+                "health_state": "unknown"
+              }
+            }
+          },
+          {
+            "case_id": "example-5",
+            "tool": "read_service_logs",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000005"
+            },
+            "result": {
+              "available": false
+            }
+          },
+          {
+            "case_id": "example-5",
+            "tool": "invoke_agentarts",
+            "result": {
+              "validation": {
+                "invocation_id": "00000000000000000000000000000005",
+                "routing": {
+                  "invocation_id": "00000000000000000000000000000005",
+                  "signals": [
+                    {
+                      "seq": 8,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 9,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 20,
+                      "event": "plugin_start",
+                      "tool": "get_device_status"
+                    },
+                    {
+                      "seq": 21,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 22,
+                      "event": "plugin_start",
+                      "tool": "read_service_logs"
+                    },
+                    {
+                      "seq": 23,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 33,
+                      "event": "plugin_start",
+                      "tool": "search_runbook"
+                    },
+                    {
+                      "seq": 34,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 44,
+                      "event": "plugin_start",
+                      "tool": "retrieval"
+                    },
+                    {
+                      "seq": 45,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 57,
+                      "event": "plugin_start",
+                      "tool": "record_diagnosis"
+                    },
+                    {
+                      "seq": 58,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 69,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 70,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    }
+                  ],
+                  "overflow": false,
+                  "unbound_rejections": [],
+                  "attempts": [
+                    {
+                      "tool": "get_case",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 1,
+                      "span": "0000000000000001"
+                    },
+                    {
+                      "tool": "get_device_status",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 2,
+                      "span": "0000000000000002",
+                      "size": 205
+                    },
+                    {
+                      "tool": "read_service_logs",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 3,
+                      "span": "0000000000000003",
+                      "size": 19
+                    },
+                    {
+                      "tool": "search_runbook",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 4,
+                      "span": "0000000000000004"
+                    },
+                    {
+                      "tool": "record_diagnosis",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 5,
+                      "span": "0000000000000005"
+                    },
+                    {
+                      "tool": "get_case",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 6,
+                      "span": "0000000000000006"
+                    }
+                  ]
+                }
+              },
+              "link61": {
+                "invocation_id": "00000000000000000000000000000005",
+                "ingress": [
+                  {
+                    "tool": "get_case",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000001"
+                  },
+                  {
+                    "tool": "get_device_status",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000002"
+                  },
+                  {
+                    "tool": "read_service_logs",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000003"
+                  },
+                  {
+                    "tool": "search_runbook",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000004"
+                  },
+                  {
+                    "tool": "record_diagnosis",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000005"
+                  },
+                  {
+                    "tool": "get_case",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000006"
+                  }
+                ]
+              },
+              "callback_receipts": [
+                {
+                  "tool": "get_device_status",
+                  "case_id": "example-5",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "51f9a30664707f27c785a3575216c76856a0ef72a3d3269dd589f0d00f690d0b",
+                  "capture_incomplete": false
+                },
+                {
+                  "tool": "read_service_logs",
+                  "case_id": "example-5",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "9c9729d235cfd4897778afaf5651db6b7e91ca68f8c5d052d66de5e09734d668",
+                  "capture_incomplete": false
+                }
+              ],
+              "stream_completed": true,
+              "plugin_events60": [
+                {
+                  "seq": 8,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 9,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 20,
+                  "event": "plugin_start",
+                  "tool": "get_device_status"
+                },
+                {
+                  "seq": 21,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 22,
+                  "event": "plugin_start",
+                  "tool": "read_service_logs"
+                },
+                {
+                  "seq": 23,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 33,
+                  "event": "plugin_start",
+                  "tool": "search_runbook"
+                },
+                {
+                  "seq": 34,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 44,
+                  "event": "plugin_start",
+                  "tool": "retrieval"
+                },
+                {
+                  "seq": 45,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 57,
+                  "event": "plugin_start",
+                  "tool": "record_diagnosis"
+                },
+                {
+                  "seq": 58,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 69,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 70,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "case_id": "example-5",
+        "published": true,
+        "routing": {
+          "invocation_id": "00000000000000000000000000000005",
+          "signals": [
+            {
+              "seq": 8,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 9,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 20,
+              "event": "plugin_start",
+              "tool": "get_device_status"
+            },
+            {
+              "seq": 21,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 22,
+              "event": "plugin_start",
+              "tool": "read_service_logs"
+            },
+            {
+              "seq": 23,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 33,
+              "event": "plugin_start",
+              "tool": "search_runbook"
+            },
+            {
+              "seq": 34,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 44,
+              "event": "plugin_start",
+              "tool": "retrieval"
+            },
+            {
+              "seq": 45,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 57,
+              "event": "plugin_start",
+              "tool": "record_diagnosis"
+            },
+            {
+              "seq": 58,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 69,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 70,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            }
+          ],
+          "overflow": false,
+          "unbound_rejections": [],
+          "attempts": [
+            {
+              "tool": "get_case",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 1,
+              "span": "0000000000000001"
+            },
+            {
+              "tool": "get_device_status",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 2,
+              "span": "0000000000000002",
+              "size": 205
+            },
+            {
+              "tool": "read_service_logs",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 3,
+              "span": "0000000000000003",
+              "size": 19
+            },
+            {
+              "tool": "search_runbook",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 4,
+              "span": "0000000000000004"
+            },
+            {
+              "tool": "record_diagnosis",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 5,
+              "span": "0000000000000005"
+            },
+            {
+              "tool": "get_case",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 6,
+              "span": "0000000000000006"
+            }
+          ]
+        }
+      },
+      "expected": "confirmed",
+      "historical_sizes": [
+        7208,
+        506
+      ]
+    },
+    {
+      "name": "v066-online",
+      "case": {
+        "id": "example-6",
+        "device_id": "vision-unit",
+        "traces": [
+          {
+            "case_id": "example-6",
+            "tool": "get_device_status",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000006"
+            },
+            "result": {
+              "source_mode": "observer",
+              "fresh": true,
+              "heartbeat_age_seconds": 0.69,
+              "camera_connected": true,
+              "service_running": true,
+              "device_id": "vision-unit",
+              "process_evidence": {
+                "available": true,
+                "health_state": "ready"
+              }
+            }
+          },
+          {
+            "case_id": "example-6",
+            "tool": "read_service_logs",
+            "success": true,
+            "payload": {
+              "invocation_id": "00000000000000000000000000000006"
+            },
+            "result": {
+              "available": true
+            }
+          },
+          {
+            "case_id": "example-6",
+            "tool": "invoke_agentarts",
+            "result": {
+              "validation": {
+                "invocation_id": "00000000000000000000000000000006",
+                "routing": {
+                  "invocation_id": "00000000000000000000000000000006",
+                  "signals": [
+                    {
+                      "seq": 8,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 9,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 21,
+                      "event": "plugin_start",
+                      "tool": "get_device_status"
+                    },
+                    {
+                      "seq": 22,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 23,
+                      "event": "plugin_start",
+                      "tool": "read_service_logs"
+                    },
+                    {
+                      "seq": 24,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 32,
+                      "event": "plugin_start",
+                      "tool": "search_runbook"
+                    },
+                    {
+                      "seq": 33,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 44,
+                      "event": "plugin_start",
+                      "tool": "retrieval"
+                    },
+                    {
+                      "seq": 45,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 60,
+                      "event": "plugin_start",
+                      "tool": "record_diagnosis"
+                    },
+                    {
+                      "seq": 61,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    },
+                    {
+                      "seq": 71,
+                      "event": "plugin_start",
+                      "tool": "get_case"
+                    },
+                    {
+                      "seq": 72,
+                      "event": "plugin_end",
+                      "tool": null,
+                      "code": "0"
+                    }
+                  ],
+                  "overflow": false,
+                  "unbound_rejections": [],
+                  "attempts": [
+                    {
+                      "tool": "get_case",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 1,
+                      "span": "0000000000000001"
+                    },
+                    {
+                      "tool": "get_device_status",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 2,
+                      "span": "0000000000000002",
+                      "size": 202
+                    },
+                    {
+                      "tool": "read_service_logs",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 3,
+                      "span": "0000000000000003",
+                      "size": 18
+                    },
+                    {
+                      "tool": "search_runbook",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 4,
+                      "span": "0000000000000004"
+                    },
+                    {
+                      "tool": "record_diagnosis",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 5,
+                      "span": "0000000000000005"
+                    },
+                    {
+                      "tool": "get_case",
+                      "status": 200,
+                      "sent": true,
+                      "mode": "forwarded",
+                      "receipt": 6,
+                      "span": "0000000000000006"
+                    }
+                  ]
+                }
+              },
+              "link61": {
+                "invocation_id": "00000000000000000000000000000006",
+                "ingress": [
+                  {
+                    "tool": "get_case",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000001"
+                  },
+                  {
+                    "tool": "get_device_status",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000002"
+                  },
+                  {
+                    "tool": "read_service_logs",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000003"
+                  },
+                  {
+                    "tool": "search_runbook",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000004"
+                  },
+                  {
+                    "tool": "record_diagnosis",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000005"
+                  },
+                  {
+                    "tool": "get_case",
+                    "status": 200,
+                    "sent": true,
+                    "span": "0000000000000006"
+                  }
+                ]
+              },
+              "callback_receipts": [
+                {
+                  "tool": "get_device_status",
+                  "case_id": "example-6",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "61747e98b3bc903268a8f9283e7ac33c6b559ae4ac64b44aa4f915aa67bc6987",
+                  "capture_incomplete": false
+                },
+                {
+                  "tool": "read_service_logs",
+                  "case_id": "example-6",
+                  "device_id": "vision-unit",
+                  "http_status": 200,
+                  "response_sha256": "631f4d836f9d199ee9721cc528112d8b61d2b90455bb214dd364596b487fe6b6",
+                  "capture_incomplete": false
+                }
+              ],
+              "stream_completed": true,
+              "plugin_events60": [
+                {
+                  "seq": 8,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 9,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 21,
+                  "event": "plugin_start",
+                  "tool": "get_device_status"
+                },
+                {
+                  "seq": 22,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 23,
+                  "event": "plugin_start",
+                  "tool": "read_service_logs"
+                },
+                {
+                  "seq": 24,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 32,
+                  "event": "plugin_start",
+                  "tool": "search_runbook"
+                },
+                {
+                  "seq": 33,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 44,
+                  "event": "plugin_start",
+                  "tool": "retrieval"
+                },
+                {
+                  "seq": 45,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 60,
+                  "event": "plugin_start",
+                  "tool": "record_diagnosis"
+                },
+                {
+                  "seq": 61,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                },
+                {
+                  "seq": 71,
+                  "event": "plugin_start",
+                  "tool": "get_case"
+                },
+                {
+                  "seq": 72,
+                  "event": "plugin_end",
+                  "tool": null,
+                  "code": "0"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review": {
+        "case_id": "example-6",
+        "published": true,
+        "routing": {
+          "invocation_id": "00000000000000000000000000000006",
+          "signals": [
+            {
+              "seq": 8,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 9,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 21,
+              "event": "plugin_start",
+              "tool": "get_device_status"
+            },
+            {
+              "seq": 22,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 23,
+              "event": "plugin_start",
+              "tool": "read_service_logs"
+            },
+            {
+              "seq": 24,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 32,
+              "event": "plugin_start",
+              "tool": "search_runbook"
+            },
+            {
+              "seq": 33,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 44,
+              "event": "plugin_start",
+              "tool": "retrieval"
+            },
+            {
+              "seq": 45,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 60,
+              "event": "plugin_start",
+              "tool": "record_diagnosis"
+            },
+            {
+              "seq": 61,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            },
+            {
+              "seq": 71,
+              "event": "plugin_start",
+              "tool": "get_case"
+            },
+            {
+              "seq": 72,
+              "event": "plugin_end",
+              "tool": null,
+              "code": "0"
+            }
+          ],
+          "overflow": false,
+          "unbound_rejections": [],
+          "attempts": [
+            {
+              "tool": "get_case",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 1,
+              "span": "0000000000000001"
+            },
+            {
+              "tool": "get_device_status",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 2,
+              "span": "0000000000000002",
+              "size": 202
+            },
+            {
+              "tool": "read_service_logs",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 3,
+              "span": "0000000000000003",
+              "size": 18
+            },
+            {
+              "tool": "search_runbook",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 4,
+              "span": "0000000000000004"
+            },
+            {
+              "tool": "record_diagnosis",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 5,
+              "span": "0000000000000005"
+            },
+            {
+              "tool": "get_case",
+              "status": 200,
+              "sent": true,
+              "mode": "forwarded",
+              "receipt": 6,
+              "span": "0000000000000006"
+            }
+          ]
+        }
+      },
+      "expected": "confirmed",
+      "historical_sizes": [
+        8411,
+        523
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "at": "2026-12-24T12:40:30.427815+00:00",
+      "ready": true,
+      "listener": true,
+      "sequence": 53
+    },
+    {
+      "at": "2026-12-24T12:40:33.494588+00:00",
+      "ready": true,
+      "listener": true,
+      "sequence": 54
+    },
+    {
+      "at": "2026-12-24T12:40:36.561065+00:00",
+      "ready": true,
+      "listener": true,
+      "sequence": 55
+    },
+    {
+      "at": "2026-12-24T12:40:39.627933+00:00",
+      "ready": true,
+      "listener": true,
+      "sequence": 56
+    },
+    {
+      "at": "2026-12-24T12:40:42.705938+00:00",
+      "ready": true,
+      "listener": true,
+      "sequence": 57
+    },
+    {
+      "at": "2026-12-24T12:40:48.777365+00:00",
+      "ready": false,
+      "listener": true,
+      "sequence": 58
+    },
+    {
+      "at": "2026-12-24T12:40:54.861309+00:00",
+      "ready": false,
+      "listener": true,
+      "sequence": 59
+    },
+    {
+      "at": "2026-12-24T12:40:57.942000+00:00",
+      "ready": true,
+      "listener": true,
+      "sequence": 60
+    },
+    {
+      "at": "2026-12-24T12:41:01.008548+00:00",
+      "ready": true,
+      "listener": true,
+      "sequence": 61
+    },
+    {
+      "at": "2026-12-24T12:41:04.077815+00:00",
+      "ready": true,
+      "listener": true,
+      "sequence": 62
+    },
+    {
+      "at": "2026-12-24T12:41:07.144829+00:00",
+      "ready": true,
+      "listener": true,
+      "sequence": 63
+    }
+  ]
+}
